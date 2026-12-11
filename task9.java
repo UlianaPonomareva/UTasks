@@ -64,6 +64,7 @@ public class task9 {
             System.out.println("Все способы набрать вес " + sumWeight + ":");
             for (List<Integer> variant : answer) {
                 System.out.println(variant);
+                
             }
         }
     }
