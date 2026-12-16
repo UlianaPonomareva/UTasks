@@ -425,7 +425,7 @@ public class Pyanitsa {
             roundWinner = 0;
 
             game.newGame();
-            messageLabel.setText("Новая игра! Нажмите \"Взять карту\".");
+            messageLabel.setText("Новая игра! Нажмите \"Взять карту\" для додепа.");
             roundLabel.setText("Раунд: 0");
             takeButton.setEnabled(true);
             updateTable();
