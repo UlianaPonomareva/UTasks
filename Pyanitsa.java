@@ -244,7 +244,7 @@ public class Pyanitsa {
                 });
             } else {
                 compCountLabel = count;
-                deck.setText("Карты компухтера");
+                deck.setText("Карты компика");
             }
 
             side.add(Box.createVerticalGlue());
@@ -320,7 +320,7 @@ public class Pyanitsa {
 
             int taken = compShownCards.size() + humanShownCards.size();
             String warText = "";
-            if (compShownCards.size() > 1) warText = "война ";
+            if (compShownCards.size() > 1) warText = "война!";
 
             if (roundWinner == 1) {
                 messageLabel.setText(warText + "Вы выиграли раунд и забрали " + taken + " карт(ы)!");
