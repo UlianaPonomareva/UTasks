@@ -1,33 +1,58 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class task11 {   // Выбрать (в виде списка) из текста все даты, где дата — это: 1) "ДД.ММ.ГГГГ", например "20.12.2017"; 2) "Д(Д) месяца ГГГГ", например "7 ноября 1917"; 3) "Д(Д) месяца" без года, например "8 Марта".
+public class task11 {
 
-    // Регулярное выражение вынесено в константу: Pattern компилируется один раз, а не при каждом вызове метода
     private static final Pattern DATE_PATTERN = Pattern.compile(
-            // Форма 1: ДД.ММ.ГГГГ
             "(?<![\\p{L}\\d])\\d{2}\\.\\d{2}\\.\\d{4}(?![\\p{L}\\d])"
-            // Формы 2 и 3: Д(Д) месяца [ГГГГ]
             + "|(?<![\\p{L}\\d])\\d{1,2}\\s+"
             + "(?:января|февраля|марта|апреля|мая|июня|июля|"
             + "августа|сентября|октября|ноября|декабря)"
             + "(?:\\s+\\d{4})?(?![\\p{L}\\d])",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
 
-    // Возвращение: список всех найденных дат в исходном написании
-
     public static List<String> findDates(String text) {
         List<String> result = new ArrayList<>();
         if (text == null || text.isEmpty()) {
-            return result;              // null и пустая строка возвращат пустой список
+            return result;
         }
         Matcher m = DATE_PATTERN.matcher(text);
         while (m.find()) {
-            result.add(m.group());  
+            result.add(m.group());
         }
         return result;
+    }
+
+    // самостоятельный ввод
+    private static void runInteractive() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Введите текст (даты будут найдены и выведены).");
+        System.out.println("Пустая строка или слово 'exit' — завершить ввод.");
+        System.out.println();
+
+        while (true) {
+            System.out.print("Текст: ");
+            String line = scanner.nextLine();
+
+            if (line.isEmpty() || line.equalsIgnoreCase("exit")) {
+                System.out.println("Ввод завершён.");
+                break;
+            }
+
+            List<String> dates = findDates(line);
+            if (dates.isEmpty()) {
+                System.out.println("Дат не найдено.");
+            } else {
+                System.out.println("Найдено дат: " + dates.size());
+                for (int i = 0; i < dates.size(); i++) {
+                    System.out.println("  " + (i + 1) + ") " + dates.get(i));
+                }
+            }
+            System.out.println();
+        }
     }
 
     // тесты 
@@ -44,6 +69,7 @@ public class task11 {   // Выбрать (в виде списка) из тек
     }
 
     public static void main(String[] args) {
+        // сначала прогоняем автотесты
         test("Т1: типичная числовая дата",
                 "Встреча назначена на 20.12.2017 в офисе.",
                 List.of("20.12.2017"));
@@ -83,5 +109,9 @@ public class task11 {   // Выбрать (в виде списка) из тек
         test("Т10: 'псевдодата' по определению задачи (только цифры)",
                 "Значение 99.99.9999 не похоже на реальную дату.",
                 List.of("99.99.9999"));
+
+        System.out.println();
+
+        runInteractive();
     }
 }
